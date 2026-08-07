@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: hello-world
-          image: hello-world-demo
+          image: oguzaydn98/hello-world-demo:latest
           ports:
             - containerPort: 3000
 ---
