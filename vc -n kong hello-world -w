@@ -1,0 +1,10 @@
+[1mdiff --git a/k8s-manifests/deployment.yaml b/k8s-manifests/deployment.yaml[m
+[1mindex 0acc220..279bcb3 100644[m
+[1m--- a/k8s-manifests/deployment.yaml[m
+[1m+++ b/k8s-manifests/deployment.yaml[m
+[36m@@ -28,4 +28,3 @@[m [mspec:[m
+   ports:[m
+     - port: 80[m
+       targetPort: 3000[m
+[31m-  type: LoadBalancer[m
+\ No newline at end of file[m
