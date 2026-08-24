@@ -1,0 +1,10 @@
+﻿config:
+  wallarm:
+    api:
+      token: ""
+      host: api.wallarm.com
+      existingSecret:
+        enabled: true
+        secretKey: token
+        secretName: wallarm-api-token
+    mode: monitoring

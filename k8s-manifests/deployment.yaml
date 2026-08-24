@@ -11,6 +11,9 @@ spec:
     metadata:
       labels:
         app: hello-world
+        wallarm-sidecar: enabled
+      annotations:
+        sidecar.wallarm.io/wallarm-mode: monitoring
     spec:
       containers:
         - name: hello-world
