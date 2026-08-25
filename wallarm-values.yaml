@@ -1,0 +1,18 @@
+config:
+  wallarm:
+    enabled: true
+    api:
+      host: "api.wallarm.com"
+      token: ""
+      nodeGroup: "demo-filtering-node"
+      existingSecret:
+        enabled: true
+        secretName: "wallarm-api-token"
+        secretKey: "token"
+
+controller:
+  ingressClass:
+    name: wallarm
+    create: true
+  service:
+    type: LoadBalancer
