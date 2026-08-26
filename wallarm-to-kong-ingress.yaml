@@ -5,7 +5,7 @@ metadata:
   namespace: kong
   annotations:
     kubernetes.io/ingress.class: wallarm
-    nginx.ingress.kubernetes.io/wallarm-mode: "monitoring"
+    nginx.ingress.kubernetes.io/wallarm-mode: "block"
 spec:
   rules:
     - host: 132.164.160.90.nip.io
