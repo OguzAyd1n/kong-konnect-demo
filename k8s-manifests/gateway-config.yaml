@@ -11,12 +11,20 @@ spec:
           containers:
             - name: proxy
               image: kong/kong-gateway:3.15
+    network:
+      services:
+        ingress:
+          # Internal only, so public traffic has to pass the Wallarm node first.
+          # The fixed name is what wallarm/ingress.yaml points to.
+          name: kong-proxy
+          type: ClusterIP
   konnect:
     authRef:
       name: konnect-api-auth
     source: Mirror
     mirror:
       konnect:
+        # Konnect control plane ID. Replace with your own.
         id: 6c2e0c30-1e84-4122-9369-76a2f3a5df94
 ---
 kind: GatewayClass

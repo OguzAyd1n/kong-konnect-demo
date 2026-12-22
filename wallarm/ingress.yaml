@@ -1,0 +1,25 @@
+# Public entry point: Wallarm ingress controller -> Kong data plane.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: wallarm-to-kong
+  namespace: kong
+  annotations:
+    # The 7.x chart is based on the F5 NGINX Ingress Controller, which reads the
+    # nginx.org/ prefix. The older nginx.ingress.kubernetes.io/ prefix is ignored
+    # without an error and leaves wallarm_mode off.
+    nginx.org/wallarm-mode: "block"
+spec:
+  ingressClassName: wallarm
+  rules:
+    - host: kong-demo.example.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                # Fixed name, set in k8s-manifests/gateway-config.yaml
+                name: kong-proxy
+                port:
+                  number: 80
