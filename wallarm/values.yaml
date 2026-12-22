@@ -1,10 +1,19 @@
-﻿config:
+# Helm values for the wallarm/wallarm-ingress chart (F5 NGINX based, 7.x).
+config:
   wallarm:
+    enabled: true
     api:
-      token: ""
-      host: api.wallarm.com
+      host: "api.wallarm.com"  # EU Cloud. US Cloud: us1.api.wallarm.com
+      token: ""  # read from the secret below, never commit it
+      nodeGroup: "demo-filtering-node"
       existingSecret:
         enabled: true
-        secretKey: token
-        secretName: wallarm-api-token
-    mode: monitoring
+        secretName: "wallarm-api-token"
+        secretKey: "token"
+
+controller:
+  ingressClass:
+    name: wallarm
+    create: true
+  service:
+    type: LoadBalancer
