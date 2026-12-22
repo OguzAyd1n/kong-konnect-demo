@@ -1,0 +1,15 @@
+# Kong service, route and rate limit in decK format.
+_format_version: "3.0"
+
+services:
+  - name: hello-world-service
+    url: http://hello-world.kong.svc.cluster.local:80
+    routes:
+      - name: hello
+        paths:
+          - /hello
+        plugins:
+          - name: rate-limiting
+            config:
+              minute: 10
+              policy: local
